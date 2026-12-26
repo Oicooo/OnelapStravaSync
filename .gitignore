@@ -1,0 +1,16 @@
+# Local credentials & user state (NEVER commit!)
+config.json
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build & portable distribution artifacts
+build/
+dist/
+*.spec
+*.exe
+*.zip
+OnelapStravaSync_v1.0/
