@@ -14,3 +14,6 @@ dist/
 *.exe
 *.zip
 OnelapStravaSync_v1.0/
+OnelapStravaSync_v1.1/
+rust/target/
+rust/gen/
