@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日志 — OnelapStravaSync</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .log-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+      background: var(--frame-bg);
+    }
+    .log-header {
+      height: 40px;
+      flex: 0 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px 0 16px;
+      background: var(--frame-bg);
+    }
+    .log-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      pointer-events: none;
+    }
+    .log-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .log-action-btn {
+      height: 26px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .log-action-btn:hover {
+      background: #E5E5EA;
+      color: var(--text-primary);
+    }
+    .log-body-wrap {
+      flex: 1 1 auto;
+      margin: 0 10px 10px 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    #log-output {
+      flex: 1 1 auto;
+      margin: 0;
+      padding: 12px 14px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      color: #2C2C2E;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+    }
+    #log-output::-webkit-scrollbar { width: 7px; }
+    #log-output::-webkit-scrollbar-thumb { background: #DCDCE1; border-radius: 99px; }
+  </style>
+</head>
+<body>
+  <div class="log-shell">
+    <header class="log-header" data-tauri-drag-region>
+      <span class="log-title">运行日志（仅存内存，关闭即清）</span>
+      <div class="log-actions">
+        <button class="log-action-btn" id="btn-copy">复制</button>
+        <button class="log-action-btn" id="btn-clear">清空</button>
+        <button class="win-btn close" id="btn-close" style="width:36px;height:36px;border-radius:7px;" title="关闭">
+          <svg viewBox="0 0 12 12" fill="none"><line x1="2" y1="2" x2="10" y2="10" stroke="currentColor" stroke-width="1.25"/><line x1="10" y1="2" x2="2" y2="10" stroke="currentColor" stroke-width="1.25"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="log-body-wrap">
+      <pre id="log-output"></pre>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const { invoke } = window.__TAURI__.core;
+      const { listen } = window.__TAURI__.event;
+      const { getCurrentWindow } = window.__TAURI__.window;
+      const win = getCurrentWindow();
+      const out = document.getElementById("log-output");
+
+      function appendLine(line) {
+        out.textContent += (out.textContent ? "\n" : "") + line;
+        out.scrollTop = out.scrollHeight;
+      }
+
+      document.getElementById("btn-close").addEventListener("click", () => win.close());
+      document.getElementById("btn-clear").addEventListener("click", () => invoke("clear_logs"));
+      document.getElementById("btn-copy").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(out.textContent);
+          const btn = document.getElementById("btn-copy");
+          btn.textContent = "已复制";
+          setTimeout(() => (btn.textContent = "复制"), 1200);
+        } catch (_) {}
+      });
+
+      listen("log-line", ({ payload }) => appendLine(payload));
+      listen("log-cleared", () => { out.textContent = ""; });
+
+      invoke("get_logs").then((lines) => {
+        if (lines && lines.length) {
+          out.textContent = lines.join("\n");
+          out.scrollTop = out.scrollHeight;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
