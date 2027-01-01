@@ -8,6 +8,25 @@
 
 专为使用迈金码表与顽鹿运动（Onelap）的骑行爱好者打造的 Windows 轻量桌面工具。**v1.1 版本已全面采用 Rust + Tauri v2 原生重构**，体积由 48.6 MB 骤降至 **2.67 MB**（解压仅 5.73 MB），融合包豪斯极简美学、Google Sans Flex + HarmonyOS Sans SC 排版体系与橙色半色调星云边缘加载动效，开好网络代理后一键即可核对、编辑并同步 `.fit` 骑行数据。
 
+## 界面预览
+
+<p align="center">
+  <img src="assets/screenshots/main_list.png" alt="OnelapStravaSync 主界面" width="820" />
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/loading_halftone.png" alt="橙色半色调星云边缘加载动效" width="100%" />
+      <br /><sub>低饱和暖橙半色调星云边缘加载与 L 形外框外溢动效</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/upload_modal.png" alt="上传前自定义名称与室内骑行台标记" width="100%" />
+      <br /><sub>上传前自定义活动名称、室内骑行台标记与配额提醒</sub>
+    </td>
+  </tr>
+</table>
+
 ## v1.1 核心亮点
 
 - **Rust + Tauri v2 原生重构**：告别庞大运行库，原生机器码异步管线（`tokio` + `reqwest rustls`），秒级启动，绿色便携包仅含 `OnelapStravaSync.exe`（5.59 MB）与 `WebView2Loader.dll`（0.15 MB）。
