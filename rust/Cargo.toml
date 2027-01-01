@@ -1,0 +1,47 @@
+[package]
+name = "onelap-strava-sync"
+version = "1.1.0"
+description = "一款快速将顽鹿Onelap运动记录同步到Strava的软件"
+authors = ["Oicooo"]
+edition = "2021"
+
+[[bin]]
+name = "OnelapStravaSync"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "multipart", "cookies", "gzip", "socks"] }
+md-5 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+rand = "0.8"
+chrono = { version = "0.4", features = ["serde"] }
+regex = "1"
+flate2 = "1"
+url = "2"
+tiny_http = "0.12"
+open = "5"
+thiserror = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Security_Cryptography",
+    "Win32_System_Memory",
+    "Win32_Graphics_Dwm",
+    "Win32_UI_Shell",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
