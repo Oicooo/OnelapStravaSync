@@ -59,4 +59,4 @@ cargo test
 cargo build --release
 ```
 
-> 仓库根目录下亦保留了 v1.0 Python + PySide6 源码供历史参考。
+> v1.0 Python + PySide6 历史版本源码与便携包已永久归档至 [v1.0 Release / Tag](https://github.com/Oicooo/OnelapStravaSync/releases/tag/v1.0)。
